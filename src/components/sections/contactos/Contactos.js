@@ -1,5 +1,4 @@
 import { ItemContacto } from "../../common/itemContacto/ItemContacto.js";
-import { NewContactForm } from "../formulario/Formulario.js";
 import { ContactList } from "./db.js";
 
 

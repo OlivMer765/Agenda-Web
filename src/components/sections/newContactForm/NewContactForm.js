@@ -41,10 +41,10 @@ function NewContactForm(miFuncion) {
     buttonContainer.className = "form-buttons";
 
     // Botón Guardar (Submit)
-    let btnSubmit = document.createElement("button");
-    btnSubmit.type = "submit";
-    btnSubmit.textContent = "Guardar Contacto";
-    buttonContainer.appendChild(btnSubmit);
+    let btnSubmitContacto = document.createElement("button");
+    btnSubmitContacto.type = "submit";
+    btnSubmitContacto.textContent = "Guardar Contacto";
+    buttonContainer.appendChild(btnSubmitContacto);
 
     form.appendChild(buttonContainer);
 
@@ -56,7 +56,7 @@ function NewContactForm(miFuncion) {
             telefono: inputTelefono.value
         };
         // Ejecutamos la función callback pasada por parámetro
-        miFuncion(formData);
+        // miFuncion(formData);
     };
 
     // Programacion del formulario

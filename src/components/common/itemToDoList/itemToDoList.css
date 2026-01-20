@@ -1,0 +1,115 @@
+
+
+.item-todo:hover {
+    border-color: #007aff;
+    background-color: #f8f9fa;
+    transform: translateX(4px);
+}
+
+.item-todo h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2d3436;
+}
+
+.item-todo p {
+    margin: 0;
+    font-size: 14px;
+    color: #636e72;
+    line-height: 1.4;
+}
+
+.item-todo span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #007aff;
+    margin-top: 4px;
+    display: block;
+}
+
+
+
+/* Contenedor del Item */
+.item-todo {
+    display: flex;
+    align-items: center; /* Alinea el check con el texto */
+    gap: 15px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1.5px solid #e1e4e8;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto cuando la tarea está completada */
+.item-todo.completed {
+    opacity: 0.6;
+    background-color: #f8f9fa;
+}
+
+.item-todo.completed .todo-info h3 {
+    text-decoration: line-through;
+    color: #b2bec3;
+    transition: all 0.3s ease;
+}
+
+/* Ocultar el checkbox original */
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* El Checkbox Circular Personalizado */
+.checkmark {
+    height: 24px;
+    width: 24px;
+    background-color: #fcfcfc;
+    border: 2px solid #e1e4e8;
+    border-radius: 50%; /* Lo hace circular */
+    display: block;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover en el círculo */
+.checkbox-container:hover input ~ .checkmark {
+    border-color: #007aff;
+    background-color: rgba(0, 122, 255, 0.05);
+}
+
+/* Cuando está seleccionado */
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #007aff;
+    border-color: #007aff;
+    transform: scale(1.1); /* Pequeño salto de escala */
+}
+
+/* El check (el símbolo V blanco) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 8px;
+    top: 4px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Mostrar el check al marcar con animación */
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+    animation: checkAnim 0.2s forwards;
+}
+
+@keyframes checkAnim {
+    from { transform: rotate(45deg) scale(0); }
+    to { transform: rotate(45deg) scale(1); }
+}

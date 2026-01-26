@@ -1,22 +1,21 @@
-import { Button } from "./components/common/Button/Button.js";
-import { Contactos } from "./components/sections/contactos/Contactos.js";
-import { viewContacts, addNewContact, viewToDoList, addNewToDo } from "./components/layout/nav/NavControlers.js";
-// App
-let app = document.getElementById("app");
+import { Button } from "./components/common/button/Button.js";
+import { UserProfile } from "./components/layout/user-profile/UserProfile.js";
+import { viewContacts, addNewContact, viewToDoList, addNewToDo, viewFavorites } from "./components/layout/nav/NavControlers.js";
 
-// section menu
+// 1. Referencias al DOM
 let nav = document.getElementById("nav");
+let container = document.getElementById("container");
+let app = document.getElementById("app");
+app.appendChild(UserProfile());
 
+// 2. Construcción del Menú (Header/Nav)
 nav.appendChild(Button("Agenda", "agenda", "account_circle.svg", viewContacts));
 nav.appendChild(Button("Crear contacto", "plus", "add.svg", addNewContact));
+nav.appendChild(Button("Favoritos", "favorites", "star.svg", viewFavorites));
 nav.appendChild(Button("ToDoList", "todoList", "list.svg", viewToDoList));
 nav.appendChild(Button("Crear tarea", "plus", "add.svg", addNewToDo));
+viewContacts();
 
-// section container
-let container = document.getElementById("container");
-
-container.innerHTML = "";
-container.appendChild(Contactos());
 // cargar al DOM
 // app.appendChild(nav);
 // app.appendChild(container);

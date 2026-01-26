@@ -1,0 +1,93 @@
+.item-contacto {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 0 25px;
+    height: 75px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.item-contacto:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.img-perfil {
+    width: 30px;
+    height: 30px;
+    opacity: 0.8;
+}
+
+.info-basica {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info-basica h3 { font-size: 16px; font-weight: 700; }
+.info-basica p { font-size: 14px; color: var(--text-secondary); }
+
+/* --- BOTONES DE ACCIÓN CIRCULARES --- */
+.acciones-contacto {
+    display: flex;
+    gap: 5px;
+    border-left: 1px solid var(--border);
+    padding-left: 15px;
+}
+
+.acciones-contacto button {
+    background: transparent;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%; /* Resaltado circular */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.acciones-contacto button:hover {
+    background-color: var(--primary-light);
+}
+
+.acciones-contacto button img {
+    width: 22px;
+    height: 22px;
+}
+
+/* Tooltip Corregido */
+.tooltip-details {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-main);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+.btn-info-container:hover .tooltip-details {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Estrella Activa */
+.btn-star.active img {
+    filter: invert(79%) sepia(61%) saturate(583%) hue-rotate(357deg) brightness(105%) contrast(105%);
+}

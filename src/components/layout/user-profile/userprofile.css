@@ -1,0 +1,108 @@
+/* --- CONTENEDOR FIJO --- */
+.user-profile-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    z-index: 2000;
+    font-family: var(--font-family);
+}
+
+/* --- EL DISPARADOR (Trigger) --- */
+.user-profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+}
+
+.user-profile-trigger:hover {
+    border-color: var(--primary);
+    background-color: #fcfcfc;
+}
+
+.user-profile-trigger span {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.user-profile-trigger img {
+    width: 30px;
+    height: 30px;
+}
+
+/* --- EL CUADRO EMERGENTE (Modal) --- */
+.user-modal {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 260px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Clase para ocultar */
+.user-modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+}
+
+.user-modal h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+/* Estilo para las líneas de Usuario y Contraseña */
+.user-modal p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column; /* Apilados para mejor legibilidad */
+    gap: 2px;
+}
+
+.user-modal p strong {
+    color: var(--text-main);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- BOTÓN CERRAR DEL MODAL --- */
+.btn-close-modal {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-close-modal:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--primary-light);
+}

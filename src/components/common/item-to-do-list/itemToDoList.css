@@ -1,0 +1,156 @@
+/* --- CONTENEDOR PRINCIPAL DEL ITEM --- */
+.item-todo {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1.5px solid #e1e4e8;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-sizing: border-box;
+}
+
+.item-todo:hover {
+    border-color: #007aff;
+    background-color: #fcfcfc;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- INDICADORES DE PRIORIDAD --- */
+.priority-alta { border-left: 6px solid #ff4d4d; }
+.priority-media { border-left: 6px solid #ffcc00; }
+.priority-baja { border-left: 6px solid #2ecc71; }
+
+/* --- CHECKBOX CIRCULAR --- */
+.checkbox-container {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0; left: 0;
+    height: 24px; width: 24px;
+    background-color: #ffffff;
+    border: 2px solid #e1e4e8;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #007aff;
+    border-color: #007aff;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 8px; top: 4px;
+    width: 5px; height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* --- BLOQUE DE INFORMACIÓN --- */
+.todo-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.todo-info h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #2d3436;
+}
+
+.todo-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #636e72;
+}
+
+.priority-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: #f1f2f6;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+/* --- BOTONES DE ACCIÓN Y HOVER DE ICONOS --- */
+.todo-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.todo-actions button {
+    background: #f8f9fa;
+    border: 1px solid #e1e4e8;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+/* Estilo para las imágenes SVG dentro de los botones */
+.todo-actions button img {
+    width: 18px;
+    height: 18px;
+    transition: filter 0.2s ease; /* Transición suave para el cambio de color */
+}
+
+/* HOVER EDITAR (Azul) */
+.btn-edit:hover {
+    background: #007aff;
+    border-color: #007aff;
+}
+
+/* HOVER ELIMINAR (Rojo) */
+.btn-delete:hover {
+    background: #ff4d4d;
+    border-color: #ff4d4d;
+}
+
+/* TRUCO DE COLOR: Al hacer hover en el botón, el SVG se vuelve blanco */
+.todo-actions button:hover img {
+    filter: brightness(0) invert(1);
+}
+
+/* --- ESTADO COMPLETADO --- */
+.item-todo.completed {
+    background-color: #fbfbfb;
+    opacity: 0.7;
+}
+
+.item-todo.completed h3 {
+    text-decoration: line-through;
+    color: #b2bec3;
+}

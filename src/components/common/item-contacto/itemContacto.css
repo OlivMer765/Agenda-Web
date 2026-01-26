@@ -1,0 +1,117 @@
+/* --- TARJETA INDIVIDUAL DE CONTACTO --- */
+.item-contacto {
+    font-family: 'Segoe UI Light', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 15px auto;
+    padding: 0 25px;
+    height: 80px;
+    width: 100%;
+    max-width: 1000px; 
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1.5px solid #e1e4e8;
+    border-radius: 12px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.item-contacto:hover {
+    background-color: #fcfcfc;
+    border-color: #007aff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 122, 255, 0.1);
+}
+
+/* 1. Foto de perfil */
+.img-perfil {
+    width: 32px !important;
+    height: 32px !important;
+    flex-shrink: 0;
+}
+
+/* 2. Contenedor de Texto (Nombre y Teléfono) */
+.info-basica {
+    flex: 1; /* Ocupa todo el centro */
+    display: flex;
+    justify-content: space-between; /* ESTO SEPARA NOMBRE DE TELÉFONO */
+    align-items: center;
+}
+
+.info-basica h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2d3436;
+    margin: 0;
+}
+
+.info-basica p {
+    font-size: 15px;
+    color: #636e72;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* 3. Acciones (Botones) */
+.acciones-contacto {
+    display: flex;
+    gap: 10px;
+    padding-left: 20px;
+    border-left: 1.5px solid #eee; /* Línea divisoria sutil */
+    align-items: center;
+}
+
+.acciones-contacto button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.acciones-contacto button img {
+    width: 24px;
+    height: 24px;
+    transition: filter 0.3s ease;
+}
+
+.acciones-contacto button:hover {
+    transform: scale(1.15);
+}
+
+/* --- ESTRELLA Y FAVORITOS --- */
+
+/* Filtro para volver la estrella DORADA/AMARILLA */
+.btn-star.active img {
+    filter: invert(79%) sepia(61%) saturate(583%) hue-rotate(357deg) brightness(105%) contrast(105%);
+}
+
+/* Tooltip de Info */
+.btn-info-container {
+    position: relative;
+}
+
+.tooltip-details {
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2d3436;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.btn-info-container:hover .tooltip-details {
+    opacity: 1;
+    visibility: visible;
+}

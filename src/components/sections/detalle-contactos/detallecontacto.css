@@ -1,0 +1,144 @@
+/* --- CONTENEDOR DE LA VISTA --- */
+.detalle-contacto-view {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+    min-height: 80vh;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* --- TARJETA DE DETALLES --- */
+.detalle-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1.5px solid #e1e4e8;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* --- BOTÓN VOLVER --- */
+.btn-back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #f8f9fa;
+    border: 1px solid #e1e4e8;
+    padding: 8px 15px;
+    border-radius: 10px;
+    color: #636e72;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.btn-back img {
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+}
+
+.btn-back:hover {
+    background: #007aff;
+    color: #ffffff;
+    border-color: #007aff;
+    box-shadow: 0 4px 10px rgba(0, 122, 255, 0.2);
+}
+
+.btn-back:hover img {
+    filter: brightness(0) invert(1); /* Vuelve el icono blanco */
+    opacity: 1;
+}
+
+/* --- IMAGEN DE PERFIL GRANDE --- */
+.img-detalle-grande {
+    width: 100px;
+    height: 100px;
+    margin: 20px auto 15px;
+    display: block;
+    background: #f1f2f6;
+    border-radius: 50%;
+    padding: 10px;
+    border: 2px solid #007aff;
+}
+
+/* --- TÍTULOS --- */
+.detalle-card h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 22px;
+    color: #2d3436;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+/* --- LÍNEAS DE INFORMACIÓN --- */
+.detalle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f2f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+}
+
+.detalle-item:last-of-type {
+    border-bottom: none;
+}
+
+.detalle-item strong {
+    color: #636e72;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.detalle-item span {
+    color: #2d3436;
+    font-weight: 700;
+}
+
+/* --- ANIMACIÓN DE ENTRADA --- */
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detalle-card {
+    animation: fadeInCard 0.4s ease-out;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 480px) {
+    .detalle-card {
+        padding: 40px 20px 20px;
+    }
+    
+    .btn-back {
+        width: 40px;
+        padding: 8px;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    
+    .btn-back span {
+        display: none; /* Oculta el texto en móviles para ahorrar espacio */
+    }
+}

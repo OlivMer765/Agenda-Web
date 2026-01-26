@@ -1,5 +1,7 @@
-import { ContactList } from "../contactos/db.js";
-function NewContactForm(miFuncion) {
+import { saveAppData, getAppData } from "../../../utils/storage.js";
+
+function NewContactForm(refreshUI) {
+
     let form = document.createElement("form");
     form.className = "new-contact-form";
 
@@ -63,12 +65,21 @@ function NewContactForm(miFuncion) {
 
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-        let contacto = {
+        let nuevoContacto = {
+            id: Date.now(),
             nombre: inputNombre.value,
-            telefono: inputTelefono.value
+            telefono: inputTelefono.value,
+            favorito: false // Atributo por defecto
         };
-        console.log(contacto);
-        ContactList.push(contacto);
+        const agenda = getAppData();
+        agenda.contactos.push(nuevoContacto);
+        saveAppData(agenda);
+        console.log("Contacto guardado:", nuevoContacto);
+        form.reset();
+        if (refreshUI) {
+            refreshUI();
+        }
+        alert("¡Contacto guardado con éxito!");
     });
 
     return form;

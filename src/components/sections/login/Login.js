@@ -16,7 +16,7 @@ let login = function () {
     let button = document.createElement("button");
     button.innerHTML = "Iniciar Sesión";
     button.addEventListener("click", function(){
-        window.location.href = "../../../src/app.html"
+        window.location.href = "./src/app.html";
     });
 
     login.appendChild(h3);

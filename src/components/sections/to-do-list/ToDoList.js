@@ -1,4 +1,4 @@
-import { ItemToDo } from "../../common/itemToDoList/ItemTodoList.js"
+import { ItemToDo } from "../../common/item-to-do-list/ItemTodoList.js"
 import { getAppData, saveAppData } from "../../../utils/storage.js";
 
 /**

@@ -1,58 +1,41 @@
-/* Contenedor principal: ahora se comporta como bloque y es más largo */
 div:has(> .button-image) {
-    display: flex; /* Mantenemos flex para alinear icono y texto internamente */
-    align-items: center;
-    
-    /* Centrado y tamaño */
-    margin: 10px 0;        /* Espacio entre botones para que no se peguen */
-    padding: 12px 24px;    /* Más alto y más ancho */
-    width: 100%;           /* Ocupa todo el ancho de su contenedor padre */
-    max-width: 300px;      /* Límite para que no sea excesivamente largo en pantallas grandes */
-    box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
-
-    background: #ffffff;
-    border: 1.5px solid #e1e4e8;
-    border-radius: 12px;
-    
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-}
-
-/* Contenedor de la imagen */
-.button-image {
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin-right: 12px; /* Espacio fijo entre icono y texto */
+    padding: 12px 18px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow);
+}
+
+.button-image {
+    display: flex;
+    margin-right: 12px;
 }
 
 .button-image img {
-    width: 22px;
-    height: 22px;
-    transition: transform 0.25s ease;
+    width: 18px;
+    height: 18px;
 }
 
-/* Estilo del texto */
 .button-text {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    color: #2d3436;
-    margin: 0;
-    flex-grow: 1; /* Empuja el contenido para llenar el espacio */
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
 }
-
-/* --- ESTADOS INTERACTIVOS --- */
 
 div:has(> .button-image):hover {
-    background-color: #f8f9fa;
-    border-color: #007aff;
-    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.15);
-    transform: translateY(-2px); /* Pequeño salto hacia arriba */
+    border-color: var(--primary);
+    background-color: #f0f7ff;
+    transform: translateX(5px);
 }
 
-div:has(> .button-image):active {
-    transform: scale(0.98);
-    background-color: #edf2f7;
+@media (max-width: 850px) {
+    div:has(> .button-image) {
+        flex-shrink: 0;
+        width: auto;
+    }
+    div:has(> .button-image):hover { transform: translateY(-2px); }
 }

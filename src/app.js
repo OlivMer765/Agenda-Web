@@ -1,5 +1,5 @@
 import { Button } from "./components/common/button/Button.js";
-import { UserProfile } from "./components/layout/userProfile/UserProfile.js";
+import { UserProfile } from "./components/layout/user-profile/UserProfile.js";
 import { viewContacts, addNewContact, viewToDoList, addNewToDo, viewFavorites } from "./components/layout/nav/NavControlers.js";
 
 // 1. Referencias al DOM

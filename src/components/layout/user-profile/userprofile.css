@@ -1,56 +1,60 @@
-/* Contenedor relativo para posicionar el modal respecto al icono */
+/* --- CONTENEDOR FIJO --- */
 .user-profile-wrapper {
     position: fixed;
     top: 20px;
     right: 30px;
     z-index: 2000;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-family);
 }
 
-/* El disparador (Perfil + Icono) */
+/* --- EL DISPARADOR (Trigger) --- */
 .user-profile-trigger {
     display: flex;
     align-items: center;
     gap: 10px;
-    cursor: pointer;
-    padding: 5px 10px;
+    background: var(--bg-card);
+    padding: 6px 16px;
     border-radius: 50px;
-    transition: background 0.3s;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
 }
 
 .user-profile-trigger:hover {
-    background: rgba(0, 122, 255, 0.05);
+    border-color: var(--primary);
+    background-color: #fcfcfc;
 }
 
 .user-profile-trigger span {
     font-weight: 600;
-    color: #2d3436;
     font-size: 14px;
+    color: var(--text-main);
 }
 
 .user-profile-trigger img {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
 }
 
-/* El cuadro emergente */
+/* --- EL CUADRO EMERGENTE (Modal) --- */
 .user-modal {
     position: absolute;
-    top: 50px;
+    top: 55px;
     right: 0;
-    width: 250px;
-    background: white;
-    border: 1.5px solid #e1e4e8;
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    width: 260px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    transform: translateY(0);
+    gap: 15px;
     transition: all 0.3s ease;
 }
 
+/* Clase para ocultar */
 .user-modal.hidden {
     opacity: 0;
     visibility: hidden;
@@ -58,29 +62,47 @@
 }
 
 .user-modal h3 {
-    margin: 0 0 5px 0;
-    font-size: 16px;
-    color: #007aff;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
 }
 
+/* Estilo para las líneas de Usuario y Contraseña */
 .user-modal p {
     margin: 0;
-    font-size: 13px;
-    color: #636e72;
+    font-size: 14px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column; /* Apilados para mejor legibilidad */
+    gap: 2px;
 }
 
+.user-modal p strong {
+    color: var(--text-main);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- BOTÓN CERRAR DEL MODAL --- */
 .btn-close-modal {
     margin-top: 10px;
-    background: #f1f2f6;
+    padding: 10px;
+    background-color: var(--primary);
+    color: #ffffff;
     border: none;
-    padding: 8px;
     border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
     cursor: pointer;
-    font-weight: 600;
-    color: #2d3436;
-    transition: background 0.2s;
+    transition: all 0.2s ease;
 }
 
 .btn-close-modal:hover {
-    background: #dfe4ea;
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--primary-light);
 }

@@ -1,8 +1,8 @@
-import { NewContactForm } from "../../sections/newContactForm/NewContactForm.js";
+import { NewContactForm } from "../../sections/new-contact-form/NewContactForm.js";
 import { Contactos } from "../../sections/contactos/Contactos.js";
-import { NewToDoForm } from "../../sections/newToDoForm/NewToDoForm.js";
-import { ToDoList } from "../../sections/toDoList/ToDoList.js";
-import { DetalleContacto } from "../../common/detalleContactos/DetalleContacto.js";
+import { NewToDoForm } from "../../sections/new-to-do-form/NewToDoForm.js";
+import { ToDoList } from "../../sections/to-do-list/ToDoList.js";
+import { DetalleContacto } from "../../sections/detalle-contactos/DetalleContacto.js";
 
 /**
  * VISTA: AGENDA COMPLETA

@@ -1,4 +1,4 @@
-import { ItemContacto } from "../../common/itemContacto/ItemContacto.js";
+import { ItemContacto } from "../../common/item-contacto/ItemContacto.js";
 import { getAppData } from "../../../utils/storage.js";
 
 /**
